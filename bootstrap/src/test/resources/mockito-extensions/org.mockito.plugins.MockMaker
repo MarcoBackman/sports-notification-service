@@ -1,0 +1,5 @@
+# Use the subclass mock maker instead of the default inline maker.
+# The inline maker self-attaches a ByteBuddy Java agent, which fails on JDK 21+
+# in some environments. We don't mock final classes, so the subclass maker is
+# fully sufficient and avoids the self-attach entirely.
+org.mockito.internal.creation.bytebuddy.SubclassByteBuddyMockMaker

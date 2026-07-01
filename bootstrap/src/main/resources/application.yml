@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: sports-notification-service
+  datasource:
+    url: jdbc:h2:mem:sports;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  h2:
+    console:
+      enabled: true   # http://localhost:8080/h2-console (dev only)
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# ── Application configuration ───────────────────────────────────────────────
+sports:
+  scheduling:
+    enabled: true
+    cron: "0 0/30 * * * *"   # every 30 minutes
+    zone: "Asia/Seoul"
+  scrapers:
+    demo:
+      enabled: true          # set false once real scrapers are added
+  notifiers:
+    telegram:
+      enabled: false
+      bot-token: "${TELEGRAM_BOT_TOKEN:}"
+      chat-id: "${TELEGRAM_CHAT_ID:}"
+    discord:
+      enabled: false
+      webhook-url: "${DISCORD_WEBHOOK_URL:}"
+
+logging:
+  level:
+    com.marcobackman.sports: INFO
